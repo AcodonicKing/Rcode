@@ -95,7 +95,9 @@ bool rcode::character(uint8_t c);
 int32_t rcode::getWhole();
 
 uint8_t rcode::getIntegerHexCharacter(int32_t i);
+uint8_t rcode::getSIntegerHexCharacter(int32_t i);
 uint8_t rcode::getIntegerHexCharacter();
+uint8_t rcode::getSIntegerHexCharacter();
 
 void rcode::setInteger();
 void rcode::setInteger(int32_t i);
@@ -109,6 +111,8 @@ bool rcode::allIntegerCharactersSent();
 | `getWhole()` | Returns current value accumulator. |
 | `getIntegerHexCharacter(i)` | Returns next hex-character of integer `i` in R-code format (2’s complement if negative); decrements `rcode::counter`. |
 | `getIntegerHexCharacter()` | Same as above but uses `rcode::integer`. |
+| `getSIntegerHexCharacter(i)` | Returns next hex-character of integer `i` in R-code format (adds `-` at the end if negative); decrements `rcode::counter`. |
+| `getSIntegerHexCharacter()` | Same as above but uses `rcode::integer`. |
 | `setInteger()` | Resets `rcode::counter` to 8 for sending a new value. |
 | `setInteger(i)` | Sets `rcode::integer` to `i` and resets `rcode::counter`. |
 | `allIntegerCharactersSent()` | Returns `true` when the last value has fully been serialized (`rcode::counter == 8`). |

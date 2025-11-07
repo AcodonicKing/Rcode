@@ -144,8 +144,26 @@ namespace rcode{
         if(counter == 0){counter = 8;}
         return v;
     }
+    uint8_t getSIntegerHexCharacter(int32_t i){
+        if(counter == 0){
+            counter = 8;
+            if (i < 0)
+                return '-';
+            return ' ';
+        }
+        counter--;
+        uint32_t v = i;
+        if (i < 0)
+            v = -i;
+        v = (v >> (counter << 2)) & 0x0F;
+        v += 'a';
+        return v;
+    }
     uint8_t getIntegerHexCharacter(){
         return getIntegerHexCharacter(integer);
+    }
+    uint8_t getSIntegerHexCharacter(){
+        return getSIntegerHexCharacter(integer);
     }
     void setInteger(){
         counter = 8;

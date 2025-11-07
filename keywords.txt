@@ -10,6 +10,7 @@ getWhole    KEYWORD2
 getFloat    KEYWORD2
 getFraction KEYWORD2
 getIntegerHexCharacter  KEYWORD2
+getSIntegerHexCharacter  KEYWORD2
 setInteger  KEYWORD2
 allIntegerCharactersSent    KEYWORD2
 abs KEYWORD2
